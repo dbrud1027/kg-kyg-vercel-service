@@ -29,6 +29,7 @@ POSE: standing still, PERFECTLY FRONT-FACING, symmetrical, full body visible fro
 LINE: thick, CONTINUOUS black hand-drawn outline with a loose sketch/drawing feel — like a confident pencil-or-brush-pen drawing: slightly wobbly, gently uneven thickness, a few strokes that overlap or don't perfectly meet at the ends. The outline is a SOLID line, NOT a dashed or dotted line, and not broken into small segments. Not vector-clean. Minimal interior lines.
 COLOR: flat fills only, all in SOFT PASTEL tones (light, milky, low saturation). No shading, no gradients on the body, no texture, no 3D, no drop shadow.
 HEAD: a clean round animal head with NO hair, bangs or hair strands of any kind.
+EYEBROWS (required on EVERY animal): two short, small curved eyebrow strokes above the eyes, drawn in the same hand-drawn black line. Never omit them. Their angle follows the expression (raised = happy/surprised, lowered = cool/serious, slanted up in the middle = worried/shy).
 FACE: placed in the lower-middle part of the head. NO NOSE — never draw a nose or nose dot on any animal. Very small simple mouth, with one short, small curved line just below the mouth like a tiny lower-lip/chin shadow. Soft pastel pink oval blush on each cheek with three short diagonal hatch lines inside.
 EYES (most important): SMALL-TO-MEDIUM, round, glossy eyes set CLOSE TOGETHER near the center of the face (only about one eye-width or a little more apart). Each eye's width is only about 1/9 of the head's width, with plenty of white face around them. Each eye is a PERFECT CIRCLE (exactly as wide as it is tall — not oval, not vertically elongated), solid black, with EXACTLY TWO highlights: one LARGER white highlight at the TOP of the eye and one SMALLER highlight at the BOTTOM of the eye (a small light sky-blue/white crescent). Keep the eye outline perfectly round. No other highlights or sparkles inside the eye. Small eyes, NOT big bulging eyes.
 BACKGROUND: plain pure white. No text, no letters, no logo, no border, no frame, no ground line.
@@ -39,7 +40,7 @@ const ANIMAL_TRAITS: Record<Animal, string> = {
     "It is a little RABBIT: two long upright rabbit ears on top of the head with pale pink inner ears.",
   cat: "It is a little CAT: two small triangular cat ears on top of the head, and a thin tail curling up from behind one side.",
   hamster:
-    "It is a little HAMSTER: two tiny round half-circle ears on top of the head, and extra-puffy round cheeks.",
+    "It is a little HAMSTER: two tiny round half-circle ears on top of the head. The head outline stays a clean, PERFECTLY ROUND circle — no puffed-out cheek bulges or wide jowls changing the silhouette.",
   dog: "It is a little PUPPY: two soft floppy ears hanging down on both sides of the head. No nose.",
   fox: "It is a little FOX: two large pointed fox ears on top of the head with darker tips, and a big fluffy fox tail with a white tip peeking out from behind one side.",
 };
