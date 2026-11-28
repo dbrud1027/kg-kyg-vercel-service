@@ -22,9 +22,10 @@ Original mascot character illustration in a simple hand-drawn "yurukawa" doodle 
 
 BODY: a tiny chubby creature whose head and body are one soft, rounded mochi/bean shape — the head is very large and round, the body is short and slightly wider at the bottom (about 1:1 head to body). Two short stubby nub arms held slightly away from the sides, two short stubby nub feet. No neck, no fingers, no toes.
 POSE: standing still, PERFECTLY FRONT-FACING, symmetrical, full body visible from head to feet, centered in the frame. No action pose, no tilt, no props in hands.
-LINE: thick black outline of uniform weight, slightly wobbly and hand-made, with tiny gaps where strokes don't fully close. Minimal interior lines.
-COLOR: flat fills only. No shading, no gradients, no texture, no highlights, no 3D, no drop shadow.
-FACE: placed in the lower-middle part of the head. Two small solid black oval eyes set far apart, each with one tiny white highlight dot. Very small simple mouth. Soft pink oval blush on each cheek with three short diagonal hatch lines inside.
+LINE: VERY THICK, BOLD black outline of uniform weight (like a fat marker, clearly heavier than a normal line drawing), slightly wobbly and hand-made, with tiny gaps where strokes don't fully close. Minimal interior lines.
+COLOR: flat fills only. No shading, no gradients on the body, no texture, no 3D, no drop shadow.
+FACE: placed in the lower-middle part of the head. Very small simple mouth. Soft pink oval blush on each cheek with three short diagonal hatch lines inside.
+EYES (most important): big, round, SPARKLY glossy eyes set fairly far apart. Each eye is a large solid black circle with a big white oval highlight in the upper part, plus one small white dot highlight, and a light sky-blue crescent-shaped reflection along the bottom inside the eye. Shiny, twinkling, teary-bright "starry" look.
 BACKGROUND: plain pure white. No text, no letters, no logo, no border, no frame, no ground line.
 `.trim();
 
@@ -50,9 +51,19 @@ function colorDetail(f: PhotoFeatures): string {
   }
 }
 
+const REFERENCE = `
+REFERENCE PHOTO: the attached image is a photo of the user (a person or their pet). Do NOT copy the photo, its pose, its background or its realism — redraw everything as the flat doodle mascot described above.
+Use the photo only so the mascot clearly resembles the subject:
+- Person: copy the hair color and a simplified version of the hairstyle as a small hair shape on top of the head (e.g. bangs, side part, curly tuft, ponytail, bun, short spiky), the glasses, and the main clothing color.
+- Animal: copy the fur color and simplified markings (patches, stripes, socks, mask pattern) onto the mascot body.
+The mascot's body shape, eyes, line style and front-facing pose always follow the style rules above, not the photo.
+`.trim();
+
 export function buildImagePrompt(result: ResultType, f: PhotoFeatures): string {
   const parts = [
     STYLE,
+    "",
+    REFERENCE,
     "",
     "CHARACTER DETAILS:",
     `- ${ANIMAL_TRAITS[result.animal]} The animal parts are drawn in the same simple doodle style; the overall silhouette stays round and chubby.`,

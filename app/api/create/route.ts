@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     if (features.subject === "none")
       throw new UserFacingError("사진에서 사람이나 동물을 찾지 못했어요. 얼굴이 잘 보이는 사진으로 다시 올려 주세요!");
 
-    const image = await generateCharacter(buildImagePrompt(result, features));
+    const image = await generateCharacter(buildImagePrompt(result, features), photo);
 
     return Response.json({ resultKey: result.key, features, image });
   } catch (err) {

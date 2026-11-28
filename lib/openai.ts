@@ -1,9 +1,14 @@
-import OpenAI from "openai";
+import OpenAI, { toFile } from "openai";
 import type { PhotoFeatures } from "./prompt";
 
 export const VISION_MODEL = process.env.OPENAI_VISION_MODEL || "gpt-5.4-mini";
-export const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2";
-const IMAGE_QUALITY = (process.env.OPENAI_IMAGE_QUALITY || "medium") as "low" | "medium" | "high";
+export const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.5-sunburst";
+const IMAGE_QUALITY = (process.env.OPENAI_IMAGE_QUALITY || "medium") as
+  | "low"
+  | "medium"
+  | "high"
+  | "xhigh"
+  | "max";
 
 /** 사용자에게 그대로 보여 줘도 되는 오류 */
 export class UserFacingError extends Error {
@@ -83,14 +88,23 @@ export async function analyzePhoto(photoDataUrl: string): Promise<PhotoFeatures>
   return features;
 }
 
-/** 2단계: 캐릭터 이미지를 만들고 data URL 로 돌려줍니다. */
-export async function generateCharacter(prompt: string): Promise<string> {
+/**
+ * 2단계: 사용자 사진을 참고 이미지로 함께 넣어 캐릭터를 만들고 data URL 로 돌려줍니다.
+ * (사진을 그대로 바꾸는 게 아니라, 머리 모양·색·안경 같은 특징만 참고하도록 프롬프트에서 지시)
+ */
+export async function generateCharacter(prompt: string, photoDataUrl: string): Promise<string> {
   try {
-    const res = await getClient().images.generate({
+    const [, mime, b64Photo] = photoDataUrl.match(/^data:(image\/\w+);base64,(.+)$/) ?? [];
+    const photo = await toFile(Buffer.from(b64Photo ?? "", "base64"), `photo.${mime?.split("/")[1] ?? "jpg"}`, {
+      type: mime ?? "image/jpeg",
+    });
+    const res = await getClient().images.edit({
       model: IMAGE_MODEL,
+      image: photo,
       prompt,
       size: "1024x1024",
       quality: IMAGE_QUALITY,
+      background: "opaque",
       output_format: "jpeg",
       output_compression: 90,
       n: 1,

@@ -117,7 +117,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     tags: ["#공감요정", "#웃음보", "#인싸력"],
     match: "BAB",
     expression:
-      "eyes closed into two happy upward arcs (^ ^), a wide cheerful open smile, extra rosy cheeks — overflowing with joy",
+      "extra-twinkly sparkling eyes with little star sparkles around the head, a wide cheerful open smile, extra rosy cheeks — overflowing with joy",
   },
   ABB: {
     key: "ABB",

@@ -14,10 +14,10 @@
                  ↓
             ② 프롬프트 조립: 화풍 + 동물 + 표정 + 색 + 안경 (lib/prompt.ts)
                  ↓
-            ③ GPT Image: 1024×1024 캐릭터 생성 (generateCharacter)
+            ③ GPT Image 2.5 sunburst: 사진을 참고 이미지로 넣어 1024×1024 캐릭터 생성 (generateCharacter)
 ```
 
-- 사진은 ①에서 특징을 뽑는 데에만 쓰고 저장하지 않습니다. 이미지 모델에는 사진을 보내지 않고 글로 된 특징만 보냅니다.
+- 사진은 ①과 ③에서 참고용으로만 쓰고 저장하지 않습니다. ③에서는 머리 모양·머리색·옷 색·안경(동물은 털 색·무늬)만 닮게 하고 화풍은 고정합니다.
 - 브라우저에서 사진을 768px로 줄여 보냅니다.
 
 ## 수정하기 좋은 곳
@@ -34,8 +34,8 @@
 | 이름 | 필수 | 기본값 |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | ✅ | |
-| `OPENAI_IMAGE_MODEL` | | `gpt-image-2` |
-| `OPENAI_IMAGE_QUALITY` | | `medium` (`low`/`medium`/`high`) |
+| `OPENAI_IMAGE_MODEL` | | `gpt-image-2.5-sunburst` |
+| `OPENAI_IMAGE_QUALITY` | | `medium` (`low`~`max`) |
 | `OPENAI_VISION_MODEL` | | `gpt-5.4-mini` |
 | `RATE_LIMIT_PER_HOUR` | | `5` (IP당, 서버 인스턴스별) |
 
