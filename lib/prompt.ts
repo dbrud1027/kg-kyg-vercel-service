@@ -22,12 +22,14 @@ export type PhotoFeatures = {
 const STYLE = `
 Original mascot character illustration in a simple hand-drawn "yurukawa" doodle style, like a cute sticker drawn with a felt-tip brush pen.
 
-BODY: a tiny chubby creature whose head and body are one soft, rounded mochi/bean shape — the head is very large and round, the body is short and slightly wider at the bottom (about 1:1 head to body). Two short stubby nub arms held slightly away from the sides, two short stubby nub feet. No neck, no fingers, no toes.
+BODY: a tiny chubby creature whose head and body are one soft, rounded mochi/bean shape — the head is very large and round, the body is short and plump (about 1:1 head to body), widest around the belly.
+ARMS: two THIN, SMALL, short little arms — slim and tiny compared with the body, held slightly away from the sides. No fingers.
+FEET: two VERY SMALL short nub feet placed close together right under the CENTER of the round body, so the body's weight visibly rests on the middle (like a round ball balanced on two tiny feet). The feet are much narrower than the body. No toes. No neck.
 POSE: standing still, PERFECTLY FRONT-FACING, symmetrical, full body visible from head to feet, centered in the frame. No action pose, no tilt, no props in hands.
-LINE: VERY THICK, BOLD black outline of uniform weight (like a fat marker, clearly heavier than a normal line drawing), slightly wobbly and hand-made, with tiny gaps where strokes don't fully close. Minimal interior lines.
-COLOR: flat fills only. No shading, no gradients on the body, no texture, no 3D, no drop shadow.
-FACE: placed in the lower-middle part of the head. Very small simple mouth. Soft pink oval blush on each cheek with three short diagonal hatch lines inside.
-EYES (most important): SMALL-TO-MEDIUM, round, SPARKLY glossy eyes set fairly far apart. Keep them modest in size: each eye's width is only about 1/9 of the head's width (roughly half the size of typical big anime eyes), with plenty of white face around them. Each eye is a solid black circle with a white oval highlight in the upper part, plus one tiny white dot highlight, and a thin light sky-blue crescent-shaped reflection along the bottom inside the eye. Shiny, twinkling look — but small eyes, NOT big bulging eyes.
+LINE: thick black hand-drawn lines made of separate, deliberate SHORT STROKES — choppy and broken, with small visible gaps between strokes and slightly uneven thickness, like quickly drawing each part in a few "tuk-tuk" pen strokes rather than one smooth continuous outline. Not vector-clean. Minimal interior lines.
+COLOR: flat fills only, all in SOFT PASTEL tones (light, milky, low saturation). No shading, no gradients on the body, no texture, no 3D, no drop shadow.
+FACE: placed in the lower-middle part of the head. Very small simple mouth, with one short, small curved line just below the mouth like a tiny lower-lip/chin shadow. Soft pastel pink oval blush on each cheek with three short diagonal hatch lines inside.
+EYES (most important): SMALL-TO-MEDIUM, round, glossy eyes set CLOSE TOGETHER near the center of the face (only about one eye-width or a little more apart). Each eye's width is only about 1/9 of the head's width, with plenty of white face around them. Each eye is a solid black circle with EXACTLY TWO highlights: one LARGER white highlight at the TOP of the eye and one SMALLER highlight at the BOTTOM of the eye (a small light sky-blue/white crescent). No other highlights or sparkles inside the eye. Small eyes, NOT big bulging eyes.
 BACKGROUND: plain pure white. No text, no letters, no logo, no border, no frame, no ground line.
 `.trim();
 
@@ -42,14 +44,14 @@ const ANIMAL_TRAITS: Record<Animal, string> = {
 };
 
 function colorDetail(f: PhotoFeatures): string {
-  const c = `${f.pointColor.nameEn} (${f.pointColor.hex})`;
+  const c = `a soft pastel version of ${f.pointColor.nameEn} (based on ${f.pointColor.hex})`;
   switch (f.pointColor.source) {
     case "hair":
       return `POINT COLOR ${c}: a small tuft of hair sprouting from the top of the head, colored ${c}. Keep the body white.`;
     case "clothing":
       return `POINT COLOR ${c}: a tiny neckerchief tied around the neck, colored ${c}. Keep the body white.`;
     case "fur":
-      return `POINT COLOR ${c}: the body fill is a soft, light pastel tint of ${c}, and the inner ears use a slightly deeper shade of the same color.`;
+      return `POINT COLOR ${c}: the body fill is a very light tint of ${c}, and the inner ears use a slightly deeper (still pastel) shade of the same color.`;
   }
 }
 
@@ -58,7 +60,7 @@ REFERENCE PHOTO: the attached image is a photo of the user (a person or their pe
 Use the photo only so the mascot clearly resembles the subject:
 - Person: copy the hair color and a simplified version of the hairstyle as a small hair shape on top of the head (e.g. bangs, side part, curly tuft, ponytail, bun, short spiky), the glasses, and the main clothing color.
 - Animal: copy the fur color and simplified markings (patches, stripes, socks, mask pattern) onto the mascot body.
-The mascot's body shape, eyes, line style and front-facing pose always follow the style rules above, not the photo.
+The mascot's body shape, eyes, line style, pastel colors and front-facing pose always follow the style rules above, not the photo. Colors taken from the photo are always softened into pastel tones.
 `.trim();
 
 /** 동물 사진이 5종 중 하나면 사진 속 동물, 아니면 답변으로 정해진 동물 */
@@ -73,7 +75,7 @@ export function buildImagePrompt(result: ResultType, f: PhotoFeatures, animal: A
     REFERENCE,
     "",
     "CHARACTER DETAILS:",
-    `- ${ANIMAL_TRAITS[animal]}The animal parts are drawn in the same simple doodle style; the overall silhouette stays round and chubby.`,
+    `- ${ANIMAL_TRAITS[animal]} The animal parts are drawn in the same simple doodle style; the overall silhouette stays round and chubby.`,
     `- EXPRESSION: ${result.expression}.`,
     `- ${colorDetail(f)}`,
     f.hasGlasses
