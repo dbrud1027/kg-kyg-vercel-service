@@ -28,7 +28,7 @@ FEET: two VERY SMALL short nub feet placed close together right under the CENTER
 POSE: standing still, PERFECTLY FRONT-FACING, symmetrical, full body visible from head to feet, centered in the frame. No action pose, no tilt, no props in hands.
 LINE: thick, CONTINUOUS black hand-drawn outline with a loose sketch/drawing feel — like a confident pencil-or-brush-pen drawing: slightly wobbly, gently uneven thickness, a few strokes that overlap or don't perfectly meet at the ends. The outline is a SOLID line, NOT a dashed or dotted line, and not broken into small segments. Not vector-clean. Minimal interior lines.
 COLOR: flat fills only, all in SOFT PASTEL tones (light, milky, low saturation). No shading, no gradients on the body, no texture, no 3D, no drop shadow.
-FACE: placed in the lower-middle part of the head. Very small simple mouth, with one short, small curved line just below the mouth like a tiny lower-lip/chin shadow. Soft pastel pink oval blush on each cheek with three short diagonal hatch lines inside.
+FACE: placed in the lower-middle part of the head. NO NOSE — never draw a nose or nose dot on any animal. Very small simple mouth, with one short, small curved line just below the mouth like a tiny lower-lip/chin shadow. Soft pastel pink oval blush on each cheek with three short diagonal hatch lines inside.
 EYES (most important): SMALL-TO-MEDIUM, round, glossy eyes set CLOSE TOGETHER near the center of the face (only about one eye-width or a little more apart). Each eye's width is only about 1/9 of the head's width, with plenty of white face around them. Each eye is a PERFECT CIRCLE (exactly as wide as it is tall — not oval, not vertically elongated), solid black, with EXACTLY TWO highlights: one LARGER white highlight at the TOP of the eye and one SMALLER highlight at the BOTTOM of the eye (a small light sky-blue/white crescent). Keep the eye outline perfectly round. No other highlights or sparkles inside the eye. Small eyes, NOT big bulging eyes.
 BACKGROUND: plain pure white. No text, no letters, no logo, no border, no frame, no ground line.
 `.trim();
@@ -39,7 +39,7 @@ const ANIMAL_TRAITS: Record<Animal, string> = {
   cat: "It is a little CAT: two small triangular cat ears on top of the head, and a thin tail curling up from behind one side.",
   hamster:
     "It is a little HAMSTER: two tiny round half-circle ears on top of the head, and extra-puffy round cheeks.",
-  dog: "It is a little PUPPY: two soft floppy ears hanging down on both sides of the head, and a tiny round black nose above the mouth.",
+  dog: "It is a little PUPPY: two soft floppy ears hanging down on both sides of the head. No nose.",
   fox: "It is a little FOX: two large pointed fox ears on top of the head with darker tips, and a big fluffy fox tail with a white tip peeking out from behind one side.",
 };
 
@@ -47,7 +47,7 @@ function colorDetail(f: PhotoFeatures): string {
   const c = `a soft pastel version of ${f.pointColor.nameEn} (based on ${f.pointColor.hex})`;
   switch (f.pointColor.source) {
     case "hair":
-      return `POINT COLOR ${c}: a small tuft of hair sprouting from the top of the head, colored ${c}. Keep the body white.`;
+      return `POINT COLOR ${c}: a hint of hair drawn as 3–5 thin, short, curved strand lines on the forehead, INSIDE the head outline, in ${c} (just colored lines, no filled hair shape). The head keeps its exact round animal silhouette — no bangs, fringe, wig or hair mass that changes the outline. Keep the body white.`;
     case "clothing":
       return `POINT COLOR ${c}: a tiny neckerchief tied around the neck, colored ${c}. Keep the body white.`;
     case "fur":
@@ -58,7 +58,7 @@ function colorDetail(f: PhotoFeatures): string {
 const REFERENCE = `
 REFERENCE PHOTO: the attached image is a photo of the user (a person or their pet). Do NOT copy the photo, its pose, its background or its realism — redraw everything as the flat doodle mascot described above.
 Use the photo only so the mascot clearly resembles the subject:
-- Person: copy the hair color and a simplified version of the hairstyle as a small hair shape on top of the head (e.g. bangs, side part, curly tuft, ponytail, bun, short spiky), the glasses, and the main clothing color.
+- Person: copy the hair color (shown only as a few thin strand lines on the forehead, never as human bangs or a hair shape), the glasses, and the main clothing color. The head always stays a round animal head.
 - Animal: copy the fur color and simplified markings (patches, stripes, socks, mask pattern) onto the mascot body.
 The mascot's body shape, eyes, line style, pastel colors and front-facing pose always follow the style rules above, not the photo. Colors taken from the photo are always softened into pastel tones.
 `.trim();
@@ -79,7 +79,7 @@ export function buildImagePrompt(result: ResultType, f: PhotoFeatures, animal: A
     `- EXPRESSION: ${result.expression}.`,
     `- ${colorDetail(f)}`,
     f.hasGlasses
-      ? `- GLASSES: wearing simple round glasses with thin ${f.glassesColor || "black"} frames over the eyes; the eyes are still visible through the lenses.`
+      ? `- GLASSES: simple doodle glasses drawn in the SAME hand-drawn line style as the character — just two round circles around the eyes joined by a short bridge line, in ${f.glassesColor || "black"} line color. Flat line drawing only: no lens glare or reflections, no glass shine, no realistic frames, hinges, nose pads or shading. The eyes are clearly visible inside the circles.`
       : "- No glasses.",
     "- No other accessories, no clothes besides what is described above.",
   ];
