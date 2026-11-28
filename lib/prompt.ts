@@ -3,6 +3,8 @@ import type { Animal, ResultType } from "./quiz";
 /** 사진 분석 결과 */
 export type PhotoFeatures = {
   subject: "person" | "animal" | "none";
+  /** 동물 사진일 때 종류 (5종 밖이면 other) */
+  animalType: Animal | "other";
   hasGlasses: boolean;
   glassesColor: string;
   pointColor: {
@@ -25,7 +27,7 @@ POSE: standing still, PERFECTLY FRONT-FACING, symmetrical, full body visible fro
 LINE: VERY THICK, BOLD black outline of uniform weight (like a fat marker, clearly heavier than a normal line drawing), slightly wobbly and hand-made, with tiny gaps where strokes don't fully close. Minimal interior lines.
 COLOR: flat fills only. No shading, no gradients on the body, no texture, no 3D, no drop shadow.
 FACE: placed in the lower-middle part of the head. Very small simple mouth. Soft pink oval blush on each cheek with three short diagonal hatch lines inside.
-EYES (most important): big, round, SPARKLY glossy eyes set fairly far apart. Each eye is a large solid black circle with a big white oval highlight in the upper part, plus one small white dot highlight, and a light sky-blue crescent-shaped reflection along the bottom inside the eye. Shiny, twinkling, teary-bright "starry" look.
+EYES (most important): SMALL-TO-MEDIUM, round, SPARKLY glossy eyes set fairly far apart. Keep them modest in size: each eye's width is only about 1/9 of the head's width (roughly half the size of typical big anime eyes), with plenty of white face around them. Each eye is a solid black circle with a white oval highlight in the upper part, plus one tiny white dot highlight, and a thin light sky-blue crescent-shaped reflection along the bottom inside the eye. Shiny, twinkling look — but small eyes, NOT big bulging eyes.
 BACKGROUND: plain pure white. No text, no letters, no logo, no border, no frame, no ground line.
 `.trim();
 
@@ -59,14 +61,19 @@ Use the photo only so the mascot clearly resembles the subject:
 The mascot's body shape, eyes, line style and front-facing pose always follow the style rules above, not the photo.
 `.trim();
 
-export function buildImagePrompt(result: ResultType, f: PhotoFeatures): string {
+/** 동물 사진이 5종 중 하나면 사진 속 동물, 아니면 답변으로 정해진 동물 */
+export function pickAnimal(result: ResultType, f: PhotoFeatures): Animal {
+  return f.subject === "animal" && f.animalType !== "other" ? f.animalType : result.animal;
+}
+
+export function buildImagePrompt(result: ResultType, f: PhotoFeatures, animal: Animal): string {
   const parts = [
     STYLE,
     "",
     REFERENCE,
     "",
     "CHARACTER DETAILS:",
-    `- ${ANIMAL_TRAITS[result.animal]} The animal parts are drawn in the same simple doodle style; the overall silhouette stays round and chubby.`,
+    `- ${ANIMAL_TRAITS[animal]}The animal parts are drawn in the same simple doodle style; the overall silhouette stays round and chubby.`,
     `- EXPRESSION: ${result.expression}.`,
     `- ${colorDetail(f)}`,
     f.hasGlasses

@@ -38,6 +38,7 @@ export async function analyzePhoto(photoDataUrl: string): Promise<PhotoFeatures>
     instructions: [
       "You analyze one photo to design a cute cartoon mascot. Look only at visual features; never identify the person.",
       "- subject: 'person' if the main subject is a human, 'animal' if it is an animal, 'none' if neither is clearly visible.",
+      "- animalType: for an animal photo, which of rabbit/cat/hamster/dog/fox it is; 'other' for any other species, and 'other' for person photos.",
       "- hasGlasses: true only if the main subject is clearly wearing glasses or sunglasses.",
       "- glassesColor: frame color in simple English (e.g. 'black', 'gold', 'clear pink'); empty string if no glasses.",
       "- pointColor: the single most distinctive color of the subject, as a hex value plus a short Korean and English color name.",
@@ -63,6 +64,7 @@ export async function analyzePhoto(photoDataUrl: string): Promise<PhotoFeatures>
           additionalProperties: false,
           properties: {
             subject: { type: "string", enum: ["person", "animal", "none"] },
+            animalType: { type: "string", enum: ["rabbit", "cat", "hamster", "dog", "fox", "other"] },
             hasGlasses: { type: "boolean" },
             glassesColor: { type: "string" },
             pointColor: {
@@ -77,7 +79,7 @@ export async function analyzePhoto(photoDataUrl: string): Promise<PhotoFeatures>
               required: ["hex", "nameKo", "nameEn", "source"],
             },
           },
-          required: ["subject", "hasGlasses", "glassesColor", "pointColor"],
+          required: ["subject", "animalType", "hasGlasses", "glassesColor", "pointColor"],
         },
       },
     },

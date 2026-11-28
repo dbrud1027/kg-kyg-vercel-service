@@ -2,12 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PhotoFeatures } from "@/lib/prompt";
-import { ANIMAL_KO, QUESTIONS, RESULTS, type Choice, type ResultKey } from "@/lib/quiz";
+import {
+  ANIMAL_KO,
+  QUESTIONS,
+  RESULTS,
+  displayTitle,
+  type Animal,
+  type Choice,
+  type ResultKey,
+} from "@/lib/quiz";
 import Mascot from "./Mascot";
 
 type Stage = "intro" | "quiz" | "photo" | "loading" | "result";
 
-type Created = { resultKey: ResultKey; features: PhotoFeatures; image: string };
+type Created = { resultKey: ResultKey; animal: Animal; features: PhotoFeatures; image: string };
 
 const LOADING_MESSAGES = [
   "사진 속 포인트 컬러를 찾는 중…",
@@ -262,18 +270,20 @@ function ResultView({
   const r = RESULTS[created.resultKey];
   const match = RESULTS[r.match];
   const f = created.features;
+  const animal = created.animal ?? r.animal;
+  const { emoji, title } = displayTitle(r, animal);
 
   return (
     <Card className="text-center">
       <p className="font-display text-pink">몽글몽글 마을에 새 주민이 태어났어요!</p>
       <div className="mx-auto mt-4 overflow-hidden rounded-[24px] border-[3px] border-ink">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={created.image} alt={`${r.title} 캐릭터`} className="block w-full" />
+        <img src={created.image} alt={`${title} 캐릭터`} className="block w-full" />
       </div>
 
       <p className="mt-6 text-ink/60">{r.tagline}</p>
       <h2 className="mt-1 font-display text-[28px] leading-tight">
-        {r.emoji} {r.title}
+        {emoji} {title}
       </h2>
 
       <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -293,7 +303,7 @@ function ResultView({
       <div className="mt-4 grid grid-cols-3 gap-2 text-sm">
         <div className="rounded-2xl border-2 border-ink px-2 py-3">
           <p className="text-ink/50">동물</p>
-          <p className="mt-1 font-display text-base">{ANIMAL_KO[r.animal]}</p>
+          <p className="mt-1 font-display text-base">{ANIMAL_KO[animal]}</p>
         </div>
         <div className="rounded-2xl border-2 border-ink px-2 py-3">
           <p className="text-ink/50">포인트 컬러</p>
@@ -318,7 +328,7 @@ function ResultView({
       <div className="mt-8 flex flex-col gap-3">
         <a
           href={created.image}
-          download={`mongle-${r.animal}.jpg`}
+          download={`mongle-${animal}.jpg`}
           className="block w-full rounded-full border-[3px] border-ink bg-pink px-6 py-4 font-display text-xl text-white shadow-[3px_3px_0_#3a2e2a]"
         >
           이미지 저장하기

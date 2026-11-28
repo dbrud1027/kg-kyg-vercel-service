@@ -1,5 +1,5 @@
 import { analyzePhoto, generateCharacter, UserFacingError } from "@/lib/openai";
-import { buildImagePrompt } from "@/lib/prompt";
+import { buildImagePrompt, pickAnimal } from "@/lib/prompt";
 import { RESULTS, resultKeyOf, type Choice } from "@/lib/quiz";
 import { checkRateLimit } from "@/lib/rateLimit";
 
@@ -30,9 +30,10 @@ export async function POST(req: Request) {
     if (features.subject === "none")
       throw new UserFacingError("사진에서 사람이나 동물을 찾지 못했어요. 얼굴이 잘 보이는 사진으로 다시 올려 주세요!");
 
-    const image = await generateCharacter(buildImagePrompt(result, features), photo);
+    const animal = pickAnimal(result, features);
+    const image = await generateCharacter(buildImagePrompt(result, features, animal), photo);
 
-    return Response.json({ resultKey: result.key, features, image });
+    return Response.json({ resultKey: result.key, animal, features, image });
   } catch (err) {
     if (err instanceof UserFacingError)
       return Response.json({ error: err.message }, { status: err.status });

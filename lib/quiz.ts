@@ -61,6 +61,8 @@ export type ResultType = {
   animal: Animal;
   emoji: string;
   title: string;
+  /** 동물 이름 없는 성격 수식어 (사진 속 동물로 바뀔 때 사용) */
+  persona: string;
   tagline: string;
   description: string[];
   tags: string[];
@@ -76,6 +78,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "dog",
     emoji: "🐶",
     title: "직진 돌격대장 댕댕이",
+    persona: "직진 돌격대장",
     tagline: "생각보다 몸이 먼저 출발하는 타입",
     description: [
       "재밌어 보이면 일단 뛰어들고 보는 에너지 부자예요.",
@@ -92,6 +95,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "fox",
     emoji: "🦊",
     title: "센스 만점 분위기 메이커 여우",
+    persona: "센스 만점 분위기 메이커",
     tagline: "판을 읽고 모두를 즐겁게 만드는 타입",
     description: [
       "사람 많은 곳에서 빛나지만, 머릿속은 늘 한 수 앞을 계산 중이에요.",
@@ -108,11 +112,12 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "rabbit",
     emoji: "🐰",
     title: "깡총깡총 해피 바이러스 토끼",
+    persona: "해피 바이러스",
     tagline: "같이 있으면 괜히 웃음이 나는 타입",
     description: [
       "밝고 다정해서 어디서든 금방 친구가 생겨요.",
       "고민 상담을 들으면 같이 울고 같이 웃어 주는 공감 요정이에요.",
-      "급할 땐 깡총 뛰어나가는 행동파! 진심이 늘 먼저 도착해요.",
+      "급할 땐 바로 뛰어나가는 행동파! 진심이 늘 먼저 도착해요.",
     ],
     tags: ["#공감요정", "#웃음보", "#인싸력"],
     match: "BAB",
@@ -124,6 +129,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "dog",
     emoji: "🐕",
     title: "다정다감 순둥 댕댕이",
+    persona: "다정다감 순둥이",
     tagline: "곁에 있으면 마음이 놓이는 타입",
     description: [
       "사람을 좋아하지만 무리하지 않는, 따뜻하고 한결같은 친구예요.",
@@ -140,6 +146,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "cat",
     emoji: "🐱",
     title: "겉차속따 츤데레 고양이",
+    persona: "겉차속따 츤데레",
     tagline: "관심 없는 척, 사실 제일 먼저 챙기는 타입",
     description: [
       "혼자만의 시간이 소중하지만, 내 사람에게는 누구보다 진심이에요.",
@@ -156,6 +163,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "fox",
     emoji: "🦊",
     title: "치밀한 꾀돌이 여우",
+    persona: "치밀한 꾀돌이",
     tagline: "조용히, 하지만 완벽하게 계획하는 타입",
     description: [
       "말수는 적어도 머릿속엔 언제나 플랜이 A부터 Z까지 있어요.",
@@ -172,6 +180,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "hamster",
     emoji: "🐹",
     title: "허둥지둥 볼빵빵 햄스터",
+    persona: "허둥지둥 노력파",
     tagline: "마음이 급해서 발이 먼저 동동거리는 타입",
     description: [
       "조용하고 여리지만 책임감은 누구보다 커요.",
@@ -188,6 +197,7 @@ export const RESULTS: Record<ResultKey, ResultType> = {
     animal: "hamster",
     emoji: "🐹",
     title: "수줍은 몽글몽글 햄스터",
+    persona: "수줍은 몽글몽글",
     tagline: "느리지만 깊게 마음을 여는 타입",
     description: [
       "낯가림이 있지만, 한번 친해지면 세상에서 제일 포근한 친구예요.",
@@ -200,6 +210,20 @@ export const RESULTS: Record<ResultKey, ResultType> = {
       "a shy wobbly little smile, eyes gently looking down, extra big pink blush — bashful and sweet",
   },
 };
+
+export const ANIMAL_EMOJI: Record<Animal, string> = {
+  rabbit: "🐰",
+  cat: "🐱",
+  hamster: "🐹",
+  dog: "🐶",
+  fox: "🦊",
+};
+
+/** 결과 이름: 답변대로의 동물이면 원래 이름, 사진 속 동물로 바뀌었으면 '성격 + 동물' */
+export function displayTitle(r: ResultType, animal: Animal): { emoji: string; title: string } {
+  if (animal === r.animal) return { emoji: r.emoji, title: r.title };
+  return { emoji: ANIMAL_EMOJI[animal], title: `${r.persona} ${ANIMAL_KO[animal]}` };
+}
 
 export function resultKeyOf(answers: Choice[]): ResultKey {
   if (answers.length !== QUESTIONS.length || answers.some((a) => a !== "A" && a !== "B"))
