@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff6ec;
+  --ink: #3a2e2a;
+  --pink: #ff8fab;
+  --pink-soft: #ffe1e8;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --font-display: var(--font-jua), sans-serif;
+  --font-sans: var(--font-gowun), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #ffe9f0 0, transparent 35%),
+    radial-gradient(circle at 85% 90%, #e9f4ff 0, transparent 35%),
+    var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+.animate-wobble {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop 0.35s ease-out both;
+}
